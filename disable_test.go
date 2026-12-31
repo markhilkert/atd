@@ -217,12 +217,12 @@ func TestDisableKeepsSharedStateWhileAnotherWorktreeHasHarness(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+			withTestRunnerDirectory(t, worktree)
 			if err := os.RemoveAll(removed); err != nil {
 				t.Fatal(err)
 			}
 			exclude := excludeFileForTest(t, repository)
 
-			withTestRunnerDirectory(t, worktree)
 			var output bytes.Buffer
 			if err := runCLI([]string{"disable", harness.name}, &output); err != nil {
 				t.Fatal(err)
